@@ -1,6 +1,7 @@
 {
   "extends": "../tsconfig.json",
   "compilerOptions": {
+    "module": "preserve",
     "rootDir": "..",
     "noEmit": true,
     "allowImportingTsExtensions": true

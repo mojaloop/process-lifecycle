@@ -43,7 +43,7 @@ test('require and import give the same functions', () => {
 })
 
 test('a process answers the request in progress on SIGTERM, then exits', async t => {
-  const child = spawn(process.execPath, [fileURLToPath(new URL('./fixtures/service.mts', import.meta.url))], {
+  const child = spawn(process.execPath, [fileURLToPath(new URL('./fixtures/service.ts', import.meta.url))], {
     stdio: ['ignore', 'pipe', 'inherit']
   })
   t.after(() => child.kill('SIGKILL'))
