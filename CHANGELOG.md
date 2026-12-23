@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [0.0.2](https://github.com/mojaloop/process-lifecycle/compare/v0.0.1...v0.0.2) (2026-12-23)
+
+
+### Chore
+
+* the linter skips the generated changelog ([#3](https://github.com/mojaloop/process-lifecycle/issues/3)) ([50fb22f](https://github.com/mojaloop/process-lifecycle/commit/50fb22f1d8f9d4eefad8ce45becd4d37ec302817))
+
 ### 0.0.1 (2026-12-23)
 
 
