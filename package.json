@@ -15,7 +15,6 @@
     "SIGTERM",
     "kubernetes"
   ],
-  "type": "commonjs",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
   "exports": {
@@ -39,11 +38,11 @@
     "lint:fix": "biome check --write",
     "test": "npm run build && npm run test:types && npm run test:unit",
     "test:types": "tsc -p test",
-    "test:unit": "node --test \"test/*.test.mts\"",
+    "test:unit": "node --test \"test/*.test.ts\"",
     "pretest:xunit": "npm run build && npm run test:types && mkdir -p test/results",
-    "test:xunit": "node --test --test-reporter=junit --test-reporter-destination=test/results/xunit.xml --test-reporter=spec --test-reporter-destination=stdout \"test/*.test.mts\"",
+    "test:xunit": "node --test --test-reporter=junit --test-reporter-destination=test/results/xunit.xml --test-reporter=spec --test-reporter-destination=stdout \"test/*.test.ts\"",
     "pretest:coverage-check": "npm run build",
-    "test:coverage-check": "node --enable-source-maps --test --experimental-test-coverage --test-coverage-include=\"dist/*.js\" --test-coverage-include=\"src/*.ts\" --test-coverage-lines=95 --test-coverage-functions=95 --test-coverage-branches=95 \"test/*.test.mts\"",
+    "test:coverage-check": "node --enable-source-maps --test --experimental-test-coverage --test-coverage-include=\"dist/*.js\" --test-coverage-include=\"src/*.ts\" --test-coverage-lines=95 --test-coverage-functions=95 --test-coverage-branches=95 \"test/*.test.ts\"",
     "test:integration": "true",
     "test:functional": "true",
     "audit:check": "audit-ci --config ./audit-ci.jsonc",

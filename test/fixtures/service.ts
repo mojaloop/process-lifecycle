@@ -50,7 +50,7 @@ const api = component({
     })
     server.listen(0, '127.0.0.1')
     await once(server, 'listening')
-    console.log((server.address() as AddressInfo).port)
+    console.log(String((server.address() as AddressInfo).port))
     return server
   },
   drain: createHttpDrain({ quietMs: 50 }),
