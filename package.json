@@ -1,6 +1,6 @@
 {
   "name": "@mojaloop/process-lifecycle",
-  "version": "0.0.0",
+  "version": "0.0.1",
   "description": "Starts and stops a Node.js process from components that declare what they need, without losing accepted work",
   "license": "Apache-2.0",
   "author": "Yevhen Kyriukha",
