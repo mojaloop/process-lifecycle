@@ -1,0 +1,5 @@
+npm run lint
+npm test
+npm run dep:check
+npm run audit:check
+npm run license:check
