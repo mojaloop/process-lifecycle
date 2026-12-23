@@ -42,10 +42,11 @@ test('require and import give the same functions', () => {
   assert.deepEqual({ ...required }, { component, createHttpDrain, createRunner, drainHttp, hold, run })
 })
 
-test('a process answers the request in progress on SIGTERM, then exits', async () => {
+test('a process answers the request in progress on SIGTERM, then exits', async t => {
   const child = spawn(process.execPath, [fileURLToPath(new URL('./fixtures/service.mts', import.meta.url))], {
     stdio: ['ignore', 'pipe', 'inherit']
   })
+  t.after(() => child.kill('SIGKILL'))
   const exited = once(child, 'exit')
   let output = ''
   child.stdout.setEncoding('utf8').on('data', data => {
