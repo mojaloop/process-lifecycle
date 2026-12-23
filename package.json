@@ -1,0 +1,69 @@
+{
+  "name": "@mojaloop/process-lifecycle",
+  "version": "0.0.0",
+  "description": "Starts and stops a Node.js process from components that declare what they need, without losing accepted work",
+  "license": "Apache-2.0",
+  "author": "Yevhen Kyriukha",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mojaloop/process-lifecycle.git"
+  },
+  "keywords": [
+    "graceful shutdown",
+    "lifecycle",
+    "drain",
+    "SIGTERM",
+    "kubernetes"
+  ],
+  "type": "commonjs",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=26"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc",
+    "lint": "biome check --error-on-warnings",
+    "lint:fix": "biome check --write",
+    "test": "npm run build && npm run test:types && npm run test:unit",
+    "test:types": "tsc -p test",
+    "test:unit": "node --test \"test/*.test.mts\"",
+    "pretest:xunit": "npm run build && npm run test:types && mkdir -p test/results",
+    "test:xunit": "node --test --test-reporter=junit --test-reporter-destination=test/results/xunit.xml --test-reporter=spec --test-reporter-destination=stdout \"test/*.test.mts\"",
+    "pretest:coverage-check": "npm run build",
+    "test:coverage-check": "node --enable-source-maps --test --experimental-test-coverage --test-coverage-include=\"dist/*.js\" --test-coverage-include=\"src/*.ts\" --test-coverage-lines=95 --test-coverage-functions=95 --test-coverage-branches=95 \"test/*.test.mts\"",
+    "test:integration": "true",
+    "test:functional": "true",
+    "audit:check": "audit-ci --config ./audit-ci.jsonc",
+    "audit:fix": "npm audit fix",
+    "dep:check": "ncu -e 2",
+    "dep:update": "ncu -u",
+    "license:check": "license-scanner-tool .",
+    "release": "standard-version --no-verify --releaseCommitMessageFormat 'chore(release): {{currentTag}} [skip ci]'",
+    "snapshot": "standard-version --no-verify --skip.changelog --prerelease snapshot --releaseCommitMessageFormat 'chore(snapshot): {{currentTag}}'",
+    "prepare": "husky || true",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@mojaloop/license-scanner-tool": "1.1.3",
+    "@types/node": "26.6.12",
+    "audit-ci": "8.1.0",
+    "husky": "9.1.7",
+    "npm-check-updates": "23.1.1",
+    "standard-version": "9.5.0",
+    "typescript": "7.1.2"
+  }
+}
